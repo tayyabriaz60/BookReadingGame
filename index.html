@@ -2,65 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Frontline Assault — Top-Down Army Shooter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Frontline Fury — Portrait Army Shooter</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="game-wrapper">
-    <canvas id="game-canvas"></canvas>
+    <canvas id="game-canvas" width="405" height="720"></canvas>
 
-    <!-- HUD -->
     <div id="hud">
-      <div class="hud-left">
-        <div class="hud-label">HEALTH</div>
-        <div class="health-bar-bg">
-          <div id="health-bar" class="health-bar-fill"></div>
+      <div class="hud-top">
+        <div class="health-wrap">
+          <div class="health-bar-bg">
+            <div id="health-bar" class="health-bar-fill"></div>
+          </div>
         </div>
-        <div id="health-text" class="health-text">100 / 100</div>
-      </div>
-
-      <div class="hud-center">
-        <div id="wave-announce" class="wave-announce hidden"></div>
-        <div id="wave-display" class="wave-display">WAVE 1</div>
-      </div>
-
-      <div class="hud-right">
-        <div class="hud-label">SCORE</div>
         <div id="score-display" class="score-display">0</div>
       </div>
-    </div>
-
-    <!-- Start Screen -->
-    <div id="start-screen" class="overlay">
-      <div class="overlay-panel">
-        <h1 class="game-title">FRONTLINE ASSAULT</h1>
-        <p class="game-subtitle">Top-Down Army Shooter</p>
-        <div class="controls-info">
-          <p><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> Move</p>
-          <p><kbd>MOUSE</kbd> Aim · <kbd>CLICK</kbd> Shoot</p>
-        </div>
-        <button id="start-btn" class="btn">DEPLOY</button>
+      <div id="combo-display" class="combo-display hidden">
+        <span id="combo-count">0</span>
+        <span class="combo-label">KILL STREAK</span>
       </div>
     </div>
 
-    <!-- Game Over Screen -->
+    <!-- Floating popups rendered on canvas, but streak banner here -->
+    <div id="streak-banner" class="streak-banner hidden"></div>
+
+    <div id="start-screen" class="overlay">
+      <div class="overlay-panel">
+        <h1 class="game-title">FRONTLINE<br>FURY</h1>
+        <p class="game-subtitle">Portrait · Reels Ready</p>
+        <div class="controls-info">
+          <p><kbd>DRAG</kbd> Move · <kbd>TAP</kbd> Boost Fire</p>
+          <p>Auto-aim · Auto-fire · Kill streaks</p>
+        </div>
+        <button id="start-btn" class="btn">FIGHT</button>
+      </div>
+    </div>
+
     <div id="gameover-screen" class="overlay hidden">
       <div class="overlay-panel gameover-panel">
-        <h2 class="gameover-title">KIA — MISSION FAILED</h2>
+        <h2 class="gameover-title">WASTED</h2>
+        <div id="final-score" class="final-score-big">0</div>
+        <p class="final-label">FINAL SCORE</p>
         <div class="final-stats">
-          <div class="stat-row">
-            <span>Final Score</span>
-            <strong id="final-score">0</strong>
-          </div>
-          <div class="stat-row">
-            <span>Waves Survived</span>
-            <strong id="final-wave">0</strong>
-          </div>
-          <div class="stat-row">
-            <span>Enemies Eliminated</span>
-            <strong id="final-kills">0</strong>
-          </div>
+          <div><strong id="final-kills">0</strong><span>KILLS</span></div>
+          <div><strong id="final-streak">0</strong><span>BEST STREAK</span></div>
         </div>
         <button id="restart-btn" class="btn">RESTART</button>
       </div>
