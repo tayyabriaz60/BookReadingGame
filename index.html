@@ -2,102 +2,71 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>The Last Librarian — Survival Story</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontline Assault — Top-Down Army Shooter</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient-glow"></div>
+  <div id="game-wrapper">
+    <canvas id="game-canvas"></canvas>
 
-  <div id="game-container">
-    <!-- Header -->
-    <header class="game-header">
-      <div class="chapter-info">
-        <span class="chapter-label">CHAPTER</span>
-        <span id="chapter-num">I</span>
-        <span id="chapter-title">Awakening</span>
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-left">
+        <div class="hud-label">HEALTH</div>
+        <div class="health-bar-bg">
+          <div id="health-bar" class="health-bar-fill"></div>
+        </div>
+        <div id="health-text" class="health-text">100 / 100</div>
       </div>
 
-      <div class="stats-row">
-        <div class="stat hp-stat">
-          <span class="stat-icon">♥</span>
-          <div class="bar-container">
-            <div id="hp-bar" class="bar-fill hp-fill"></div>
-          </div>
-          <span id="hp-text" class="stat-value">100</span>
-        </div>
-
-        <div class="stat gold-stat">
-          <span class="stat-icon">✦</span>
-          <span id="gold-text" class="stat-value">0</span>
-        </div>
-
-        <div class="stat xp-stat">
-          <span class="stat-icon">◈</span>
-          <span id="xp-text" class="stat-value">0</span>
-        </div>
+      <div class="hud-center">
+        <div id="wave-announce" class="wave-announce hidden"></div>
+        <div id="wave-display" class="wave-display">WAVE 1</div>
       </div>
 
-      <div class="inventory-row">
-        <span class="inv-label">INVENTORY</span>
-        <div id="inventory" class="inventory-slots">
-          <div class="inv-slot empty" data-item=""><span class="slot-icon">—</span></div>
-          <div class="inv-slot empty" data-item=""><span class="slot-icon">—</span></div>
-          <div class="inv-slot empty" data-item=""><span class="slot-icon">—</span></div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Story Area -->
-    <main class="story-area">
-      <div id="story-text" class="story-text"></div>
-      <span id="typewriter-cursor" class="cursor">▌</span>
-    </main>
-
-    <!-- Timer Bar (hidden by default) -->
-    <div id="timer-container" class="timer-container hidden">
-      <div class="timer-label">
-        <span>⚡ DECIDE NOW</span>
-        <span id="timer-count">10</span>
-      </div>
-      <div class="timer-bar-bg">
-        <div id="timer-bar" class="timer-bar-fill"></div>
+      <div class="hud-right">
+        <div class="hud-label">SCORE</div>
+        <div id="score-display" class="score-display">0</div>
       </div>
     </div>
-
-    <!-- Choices -->
-    <nav id="choices" class="choices-area"></nav>
-
-    <!-- Gold Flash Overlay -->
-    <div id="gold-flash" class="gold-flash"></div>
 
     <!-- Start Screen -->
-    <div id="start-screen" class="overlay-screen">
-      <div class="overlay-content">
-        <div class="title-glow">THE LAST</div>
-        <div class="title-main">LIBRARIAN</div>
-        <div class="title-sub">A Survival Story</div>
-        <p class="intro-text">
-          The Neon Archives hold forbidden knowledge.<br>
-          Every choice costs blood, gold, or sanity.<br>
-          <em>Will you escape… or become the next guardian?</em>
-        </p>
-        <button id="start-btn" class="btn-primary">BEGIN CHAPTER I</button>
+    <div id="start-screen" class="overlay">
+      <div class="overlay-panel">
+        <h1 class="game-title">FRONTLINE ASSAULT</h1>
+        <p class="game-subtitle">Top-Down Army Shooter</p>
+        <div class="controls-info">
+          <p><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> Move</p>
+          <p><kbd>MOUSE</kbd> Aim · <kbd>CLICK</kbd> Shoot</p>
+        </div>
+        <button id="start-btn" class="btn">DEPLOY</button>
       </div>
     </div>
 
-    <!-- End Screen -->
-    <div id="end-screen" class="overlay-screen hidden">
-      <div class="overlay-content">
-        <div id="end-badge" class="end-badge">ENDING</div>
-        <div id="end-title" class="end-title"></div>
-        <p id="end-text" class="end-text"></p>
-        <div id="end-stats" class="end-stats"></div>
-        <button id="restart-btn" class="btn-primary">READ AGAIN</button>
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="overlay hidden">
+      <div class="overlay-panel gameover-panel">
+        <h2 class="gameover-title">KIA — MISSION FAILED</h2>
+        <div class="final-stats">
+          <div class="stat-row">
+            <span>Final Score</span>
+            <strong id="final-score">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Waves Survived</span>
+            <strong id="final-wave">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Enemies Eliminated</span>
+            <strong id="final-kills">0</strong>
+          </div>
+        </div>
+        <button id="restart-btn" class="btn">RESTART</button>
       </div>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
